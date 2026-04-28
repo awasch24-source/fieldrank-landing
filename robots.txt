@@ -5,3 +5,4 @@ Allow: /
 # Handled separately at app.fieldranking.com
 
 Sitemap: https://fieldranking.com/sitemap.xml
+# Auto-deploy test

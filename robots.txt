@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow app subdomain (authenticated product, not public content)
+# Handled separately at app.fieldranking.com
+
+Sitemap: https://fieldranking.com/sitemap.xml

@@ -1,0 +1,21 @@
+﻿# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+*.swp
+.vscode/
+.idea/
+
+# Local-only files
+*.local
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Drafts (don't push unpublished blog drafts to live site)
+blog-drafts/

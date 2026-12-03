@@ -503,7 +503,7 @@
       </ul>
       <div class="nav-right">
         <a href="https://app.fieldranking.com/login" class="nav-signin">Sign In</a>
-        <a href="https://app.fieldranking.com/signup" class="nav-trial">Start Free Trial</a>
+        <a href="https://app.fieldranking.com/signup?ref=blog-nav" class="nav-trial">Start Free Trial</a>
       </div>
     </div>
   </div>
@@ -577,6 +577,8 @@
         <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.6rem 0.75rem;color:var(--text-muted);">Worker risk flags &amp; recommended actions</td><td style="padding:0.6rem 0.75rem;color:var(--text-faint);">✗</td><td style="padding:0.6rem 0.75rem;">✓</td></tr>
         <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.6rem 0.75rem;color:var(--text-muted);">Portable verified worker credential (FieldProven)</td><td style="padding:0.6rem 0.75rem;color:var(--text-faint);">✗</td><td style="padding:0.6rem 0.75rem;">✓</td></tr>
         <tr><td style="padding:0.6rem 0.75rem;color:var(--text-muted);">AI-surfaced coaching &amp; pairing insights</td><td style="padding:0.6rem 0.75rem;color:var(--text-faint);">✗</td><td style="padding:0.6rem 0.75rem;">✓</td></tr>
+        <tr style="border-top:1px solid var(--border);"><td style="padding:0.6rem 0.75rem;color:var(--text-muted);">Monthly price</td><td style="padding:0.6rem 0.75rem;color:var(--text-faint);">See getjobber.com</td><td style="padding:0.6rem 0.75rem;"><strong>$29 / $79 / $149</strong> for up to 5 / 15 / unlimited workers</td></tr>
+        <tr><td style="padding:0.6rem 0.75rem;color:var(--text-muted);">Features by plan</td><td style="padding:0.6rem 0.75rem;color:var(--text-faint);">See getjobber.com</td><td style="padding:0.6rem 0.75rem;">Every feature on every plan &mdash; 14-day free trial, no card</td></tr>
       </tbody>
     </table>
 
@@ -585,13 +587,13 @@
     <div class="article-cta">
       <div class="article-cta-eyebrow">See the Performance Layer for Yourself</div>
       <div class="article-cta-title">One login for the jobs and the people who do them.</div>
-      <div class="article-cta-desc">FieldRank includes the full CRM — clients, quotes, invoices, payments, dispatch — plus the worker performance layer no operations-only tool has. 14-day free trial, no credit card.</div>
+      <div class="article-cta-desc">FieldRank includes the full CRM — clients, quotes, invoices, payments, dispatch — plus the worker performance layer no operations-only tool has. Plans from $29/mo with every feature included &mdash; 14-day free trial, no card.</div>
       <a href="https://app.fieldranking.com/signup?ref=blog-vs-jobber" class="article-cta-btn">Start Free Trial →</a>
     </div>
 
     <h2>If you're already deep in Jobber</h2>
 
-    <p>You don't have to rip out a working system to get the performance layer. Jobber integration is in progress — in the meantime, FieldRank's own CRM can run in parallel while you evaluate whether it's worth consolidating onto one platform, and most teams start by using FieldRank purely for the performance side (XP, leaderboards, FieldProven) without touching their existing scheduling workflow at all.</p>
+    <p>You don't have to rip out a working system to get the performance layer. FieldRank can connect to your Jobber account and bring your clients and jobs across, so you can run both in parallel during the trial while you decide whether it's worth consolidating onto one platform, and most teams start by using FieldRank purely for the performance side (XP, leaderboards, FieldProven) without touching their existing scheduling workflow at all.</p>
 
     <h2>How to actually decide</h2>
 
@@ -640,7 +642,7 @@
     <div class="footer-top">
       <div>
         <img src="/logo_horizontal.png" alt="FieldRank" style="height:26px;width:auto;display:block;margin-bottom:0.5rem" />
-        <div class="footer-brand-desc">The field performance platform for service businesses and the crews that power them.</div>
+        <div class="footer-brand-desc">Run your crew, quotes and invoices in one place &mdash; and see who&rsquo;s actually performing.</div>
       </div>
       <div>
         <div class="footer-col-title">Product</div>
@@ -663,7 +665,7 @@
       <div>
         <div class="footer-col-title">Get Started</div>
         <ul class="footer-links">
-          <li><a href="https://app.fieldranking.com/signup">Start Free Trial</a></li>
+          <li><a href="https://app.fieldranking.com/signup?ref=blog-footer">Start Free Trial</a></li>
           <li><a href="https://app.fieldranking.com/login">Sign In</a></li>
           <li><a href="mailto:hello@fieldranking.com">hello@fieldranking.com</a></li>
         </ul>
@@ -683,7 +685,7 @@
 
 <script>
   document.addEventListener("click", function(e){
-    var a = e.target.closest("a[href*="app.fieldranking.com/signup"]");
+    var a = e.target.closest('a[href*="app.fieldranking.com/signup"]');
     if (!a) return;
     var url = new URL(a.href, window.location.href);
     var ref = url.searchParams.get("ref") || "blog_unknown";
@@ -696,17 +698,22 @@
 <script>
   function submitNewsletter(e){
     e.preventDefault();
-    var email = document.getElementById('newsletter-email').value.trim();
-    if(!/^[^s@]+@[^s@]+.[^s@]+$/.test(email)) return false;
+    var input = document.getElementById('newsletter-email');
+    var email = input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ input.focus(); return false; }
     var btn = document.getElementById('newsletter-btn');
     btn.textContent='Subscribing...'; btn.disabled=true;
     fetch('https://rgzxokahnkejpfndkkwt.supabase.co/functions/v1/notify-new-signup', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ type:'blog_newsletter', email: email, source_page: window.location.pathname })
-    }).catch(function(){}).finally(function(){
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
       document.getElementById('newsletterForm').style.display='none';
       document.getElementById('newsletter-success').style.display='block';
       if (typeof gtag === 'function') gtag('event','generate_lead',{lead_type:'blog_newsletter'});
+    }).catch(function(){
+      btn.textContent='Try again'; btn.disabled=false;
+      alert('Sorry, that did not go through. Please try again, or email hello@fieldranking.com.');
     });
     return false;
   }

@@ -202,7 +202,7 @@ footer{background:var(--dark-2);border-top:1px solid var(--border);padding:2rem 
         <div class="track-earn">
           <div class="track-earn-label">You Earn</div>
           <div class="track-earn-amount" style="color:var(--orange)">15% Monthly</div>
-          <div class="track-earn-detail">Recurring revenue share on every subscription you refer — for up to 12 months per referral. That's up to $178 per Pro subscriber you refer.</div>
+          <div class="track-earn-detail">Recurring revenue share on every subscription you refer — for up to 12 months per referral. That's up to $268 per Pro subscriber you refer.</div>
         </div>
         <ul class="track-list">
           <li>15% recurring commission on all referred subscriptions</li>
@@ -251,8 +251,8 @@ footer{background:var(--dark-2);border-top:1px solid var(--border);padding:2rem 
       </div>
       <div class="calc-row">
         <label>Average plan ($/mo)</label>
-        <input type="range" min="49" max="179" step="50" value="99" id="c-plan" oninput="calcEarnings()">
-        <div class="val" id="c-plan-val">$99</div>
+        <input type="range" min="0" max="2" step="1" value="1" id="c-plan" oninput="calcEarnings()" aria-label="Average plan: Starter $29, Team $79 or Pro $149">
+        <div class="val" id="c-plan-val">$79</div>
       </div>
       <div class="calc-row">
         <label>Avg retention (months)</label>
@@ -346,7 +346,7 @@ footer{background:var(--dark-2);border-top:1px solid var(--border);padding:2rem 
           <div style="font-size:3rem;margin-bottom:1rem">🏆</div>
           <div style="font-family:var(--font-display);font-weight:900;font-size:1.75rem;text-transform:uppercase;color:var(--green);margin-bottom:0.5rem">Application Received!</div>
           <p id="amb-success-msg" style="font-size:0.9rem;color:var(--text-muted);font-weight:300">We'll review your application and reach out within 3 business days. In the meantime, feel free to start your free trial if you haven't already.</p>
-          <a href="https://app.fieldranking.com/signup" style="display:inline-block;margin-top:1.5rem;background:var(--orange);color:white;font-family:var(--font-display);font-weight:900;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.75rem 1.75rem;border-radius:10px;text-decoration:none">Start Your Free Trial →</a>
+          <a href="https://app.fieldranking.com/signup?ref=ambassador-page" style="display:inline-block;margin-top:1.5rem;background:var(--orange);color:white;font-family:var(--font-display);font-weight:900;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.75rem 1.75rem;border-radius:10px;text-decoration:none">Start Your Free Trial →</a>
         </div>
       </div>
     </div>
@@ -379,7 +379,7 @@ footer{background:var(--dark-2);border-top:1px solid var(--border);padding:2rem 
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">What if someone I referred upgrades their plan? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">Your commission is based on what they pay each month. If they upgrade from Starter ($49) to Premier ($179), your commission goes up automatically. You always earn 15% of their actual monthly charge.</div>
+        <div class="faq-a">Your commission is based on what they pay each month. If they upgrade from Starter ($29) to Pro ($149), your commission goes up automatically. You always earn 15% of their actual monthly charge.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">Can I promote FieldRank on social media? <span class="faq-arrow">▼</span></div>
@@ -399,7 +399,7 @@ footer{background:var(--dark-2);border-top:1px solid var(--border);padding:2rem 
 // Earnings calculator
 function calcEarnings() {
   var refs = parseInt(document.getElementById('c-refs').value);
-  var plan = parseInt(document.getElementById('c-plan').value);
+  var plan = [29, 79, 149][parseInt(document.getElementById('c-plan').value)] || 79;
   var ret = parseInt(document.getElementById('c-ret').value);
   document.getElementById('c-refs-val').textContent = refs;
   document.getElementById('c-plan-val').textContent = '$' + plan;

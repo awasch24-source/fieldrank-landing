@@ -503,7 +503,7 @@
       </ul>
       <div class="nav-right">
         <a href="https://app.fieldranking.com/login" class="nav-signin">Sign In</a>
-        <a href="https://app.fieldranking.com/signup" class="nav-trial">Start Free Trial</a>
+        <a href="https://app.fieldranking.com/signup?ref=blog-nav" class="nav-trial">Start Free Trial</a>
       </div>
     </div>
   </div>
@@ -667,7 +667,7 @@
     <div class="article-cta">
       <div class="article-cta-eyebrow">Don't Waste Another $35,000 on a Bad Hire</div>
       <div class="article-cta-title">Know within 30 days who's working out — and who isn't.</div>
-      <div class="article-cta-desc">FieldRank tracks every new hire's performance from day one. Quality, reliability, output, revenue contribution. By day 30 you'll have data, not gut feelings, telling you whether to keep them.</div>
+      <div class="article-cta-desc">FieldRank tracks every new hire's performance from day one. Quality, reliability, output, revenue contribution. By day 30 you'll have data, not gut feelings, telling you whether to keep them. Plans from $29/mo with every feature included &mdash; 14-day free trial, no card.</div>
       <a href="https://app.fieldranking.com/signup?ref=blog-bad-hire-cost" class="article-cta-btn">Start Free Trial →</a>
     </div>
 
@@ -725,7 +725,7 @@
     <div class="footer-top">
       <div>
         <img src="/logo_horizontal.png" alt="FieldRank" style="height:26px;width:auto;display:block;margin-bottom:0.5rem" />
-        <div class="footer-brand-desc">The field performance platform for service businesses and the crews that power them.</div>
+        <div class="footer-brand-desc">Run your crew, quotes and invoices in one place &mdash; and see who&rsquo;s actually performing.</div>
       </div>
       <div>
         <div class="footer-col-title">Product</div>
@@ -748,7 +748,7 @@
       <div>
         <div class="footer-col-title">Get Started</div>
         <ul class="footer-links">
-          <li><a href="https://app.fieldranking.com/signup">Start Free Trial</a></li>
+          <li><a href="https://app.fieldranking.com/signup?ref=blog-footer">Start Free Trial</a></li>
           <li><a href="https://app.fieldranking.com/login">Sign In</a></li>
           <li><a href="mailto:hello@fieldranking.com">hello@fieldranking.com</a></li>
         </ul>
@@ -768,7 +768,7 @@
 
 <script>
   document.addEventListener("click", function(e){
-    var a = e.target.closest("a[href*="app.fieldranking.com/signup"]");
+    var a = e.target.closest('a[href*="app.fieldranking.com/signup"]');
     if (!a) return;
     var url = new URL(a.href, window.location.href);
     var ref = url.searchParams.get("ref") || "blog_unknown";
@@ -781,17 +781,22 @@
 <script>
   function submitNewsletter(e){
     e.preventDefault();
-    var email = document.getElementById('newsletter-email').value.trim();
-    if(!/^[^s@]+@[^s@]+.[^s@]+$/.test(email)) return false;
+    var input = document.getElementById('newsletter-email');
+    var email = input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ input.focus(); return false; }
     var btn = document.getElementById('newsletter-btn');
     btn.textContent='Subscribing...'; btn.disabled=true;
     fetch('https://rgzxokahnkejpfndkkwt.supabase.co/functions/v1/notify-new-signup', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ type:'blog_newsletter', email: email, source_page: window.location.pathname })
-    }).catch(function(){}).finally(function(){
+    }).then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
       document.getElementById('newsletterForm').style.display='none';
       document.getElementById('newsletter-success').style.display='block';
       if (typeof gtag === 'function') gtag('event','generate_lead',{lead_type:'blog_newsletter'});
+    }).catch(function(){
+      btn.textContent='Try again'; btn.disabled=false;
+      alert('Sorry, that did not go through. Please try again, or email hello@fieldranking.com.');
     });
     return false;
   }

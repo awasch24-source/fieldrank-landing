@@ -12,10 +12,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FieldRank — Run Your Crew, Quotes &amp; Invoices in One Place | From $29/mo</title>
-  <meta name="description" content="FieldRank runs your field service business in one place — quotes, invoices, payments, and dispatch — and shows you which workers are actually performing. From $29/mo, every feature on every plan. 14-day free trial, no card." />
+  <meta name="description" content="FieldRank runs your field service business in one place — quotes, invoices, payments, and dispatch — and shows you which workers are actually performing. From $29/mo, every feature on every plan. Book a live demo." />
   <link rel="canonical" href="https://fieldranking.com/" />
   <meta property="og:title" content="FieldRank — Run Your Crew, Quotes &amp; Invoices in One Place" />
-  <meta property="og:description" content="Quotes, invoices, payments, and dispatch in one place — plus a scoreboard that shows who's actually performing. From $29/mo. 14-day free trial, no card." />
+  <meta property="og:description" content="Quotes, invoices, payments, and dispatch in one place — plus a scoreboard that shows who's actually performing. From $29/mo. Book a live demo." />
   <meta property="og:image" content="https://fieldranking.com/logo_horizontal.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fieldranking.com" />
@@ -795,8 +795,8 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="https://app.fieldranking.com/login" class="nav-signin">Sign In</a>
-          <a href="https://app.fieldranking.com/signup?ref=home-nav" class="btn-primary">Start Free Trial</a>
+          <a href="#features" class="nav-signin">How It Works</a>
+          <button type="button" onclick="openDemo('Header Nav')" class="btn-primary">Book Live Demo</button>
           <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
           </button>
@@ -814,8 +814,8 @@
         <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
       </div>
       <div class="mobile-drawer-actions">
-        <a href="https://app.fieldranking.com/login" class="btn-ghost" style="padding:10px 14px;font-size:0.85rem">Sign In</a>
-        <a href="https://app.fieldranking.com/signup?ref=home-mobile" class="btn-primary" style="padding:10px 14px;font-size:0.85rem">Start Free Trial</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="btn-ghost" style="padding:10px 14px;font-size:0.85rem">See Pricing</a>
+        <button type="button" onclick="toggleMobileMenu(); openDemo('Mobile Menu')" class="btn-primary" style="padding:10px 14px;font-size:0.85rem">Book Live Demo</button>
       </div>
     </div>
   </header>
@@ -839,13 +839,13 @@
             Run your crew, your quotes, and your invoices in one place — and finally see who's actually performing. Every job that runs through FieldRank feeds a live scoreboard built from verified work, not gut feel.
           </p>
           <div class="hero-ctas">
-            <a href="https://app.fieldranking.com/signup?ref=home-hero" class="btn-primary btn-primary-lg">Start Free Trial &rarr;</a>
-            <button type="button" onclick="openDemo()" class="btn-ghost">Explore Demo</button>
+            <button type="button" onclick="openDemo('Hero')" class="btn-primary btn-primary-lg">Book a Live Demo &rarr;</button>
+            <a href="#features" class="btn-ghost">See How It Works</a>
           </div>
           <div class="hero-trust">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              14-day free trial, no card
+              Live 20-minute walkthrough
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1181,7 +1181,7 @@
         <div>
           <span class="sec-eyebrow">Transparent Flat-Tier Pricing</span>
           <h2 class="sec-title">Every feature. Every plan.</h2>
-          <p class="sec-sub">14-day free trial, no credit card. Owners and managers never count toward your worker limit.</p>
+          <p class="sec-sub">Live 1-on-1 demo included. Owners and managers never count toward your worker limit.</p>
         </div>
 
         <div class="calc-box">
@@ -1208,7 +1208,7 @@
             <p style="font-size:0.8rem;color:var(--green);margin-top:8px">As low as $5.80 per worker</p>
             <p style="font-size:0.88rem;color:var(--text-2);margin-top:12px">Built for owner-operators and tight 1-truck crews replacing spreadsheets and text threads.</p>
           </div>
-          <a href="https://app.fieldranking.com/signup?ref=pricing-starter" class="btn-ghost" style="margin-top:24px;width:100%">Start Free Trial</a>
+          <button type="button" onclick="openDemo('Starter ($29/mo)')" class="btn-ghost" style="margin-top:24px;width:100%">Book Live Demo</button>
         </div>
 
         <div class="plan-card recommended" id="planTeam">
@@ -1222,7 +1222,7 @@
             <p style="font-size:0.8rem;color:var(--green);margin-top:8px">As low as $5.27 per worker</p>
             <p style="font-size:0.88rem;color:var(--text-2);margin-top:12px">For growing multi-truck crews who need live accountability, upsell tracking, and callback risk flags.</p>
           </div>
-          <a href="https://app.fieldranking.com/signup?ref=pricing-team" class="btn-primary" style="margin-top:24px;width:100%;padding:13px">Start Free Trial &rarr;</a>
+          <button type="button" onclick="openDemo('Team ($79/mo)')" class="btn-primary" style="margin-top:24px;width:100%;padding:13px">Book Live Demo &rarr;</button>
         </div>
 
         <div class="plan-card" id="planPro">
@@ -1235,7 +1235,7 @@
             <p style="font-size:0.8rem;color:var(--green);margin-top:8px">No per-seat surprises as you scale</p>
             <p style="font-size:0.88rem;color:var(--text-2);margin-top:12px">For established multi-crew operations running full dispatch, payroll exports, and scoped manager roles.</p>
           </div>
-          <a href="https://app.fieldranking.com/signup?ref=pricing-pro" class="btn-ghost" style="margin-top:24px;width:100%">Start Free Trial</a>
+          <button type="button" onclick="openDemo('Pro ($149/mo)')" class="btn-ghost" style="margin-top:24px;width:100%">Book Live Demo</button>
         </div>
       </div>
 
@@ -1345,8 +1345,7 @@
             <div class="field">
               <label for="cf-subject">Topic</label>
               <select id="cf-subject">
-                <option value="trial">Starting a Free Trial</option>
-                <option value="demo">Request a Sample Account / Demo</option>
+                <option value="demo">Book a Live Demo</option>
                 <option value="integration">Switching from Jobber / another CRM</option>
                 <option value="pricing">Pricing Questions</option>
                 <option value="other">General Inquiry</option>
@@ -1366,9 +1365,9 @@
       <div class="final-cta" style="margin-top:72px">
         <div>
           <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:0.98;text-transform:uppercase;color:#fff">Run the business. See who's performing.</h2>
-          <p style="margin-top:8px;color:rgba(255,255,255,0.88);font-size:0.98rem">Start your 14-day free trial in two minutes — no credit card required.</p>
+          <p style="margin-top:8px;color:rgba(255,255,255,0.88);font-size:0.98rem">Book a live 20-minute walkthrough and see FieldRank running with real crew data.</p>
         </div>
-        <a href="https://app.fieldranking.com/signup?ref=home-final-cta" class="btn-white">Start Your Free Trial &rarr;</a>
+        <button type="button" onclick="openDemo('Final CTA')" class="btn-white">Book Your Live Demo &rarr;</button>
       </div>
     </div>
   </section>
@@ -1396,7 +1395,7 @@
             <li><a href="/blog/">Resources &amp; Blog</a></li>
             <li><a href="/ambassador.html">Ambassador Program</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="https://app.fieldranking.com/login">Sign In</a></li>
+            <li><a href="#" onclick="openDemo('Footer'); return false;">Book Live Demo</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1592,28 +1591,43 @@
     }
     updatePricing(8);
 
-    // Contact Form Handler (preserved Supabase Edge Function)
+    // Contact Form Handler (sends directly to hello@fieldranking.com)
     function handleContactSubmit() {
       var name = document.getElementById('cf-name').value.trim();
       var email = document.getElementById('cf-email').value.trim();
       var company = document.getElementById('cf-company').value.trim();
+      var teamSize = document.getElementById('cf-team-size').value;
       var subject = document.getElementById('cf-subject').value;
       var message = document.getElementById('cf-message').value.trim();
       if (!name || !email) { alert('Please fill in your name and email address.'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
       if (!message) { alert('Please include a message so we know how to help.'); return; }
-      fetch('https://rgzxokahnkejpfndkkwt.supabase.co/functions/v1/notify-new-signup', {
+      fetch('https://formsubmit.co/ajax/hello@fieldranking.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact_form', name: name, email: email, business: company, subject: subject, message: message })
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'FieldRank Website Inquiry: ' + subject,
+          name: name,
+          email: email,
+          company: company,
+          team_size: teamSize,
+          topic: subject,
+          message: message
+        })
       }).catch(function(){});
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_type: 'contact_form', form_subject: subject });
       document.getElementById('contactFormContent').style.display = 'none';
       document.getElementById('contactSuccess').style.display = 'block';
     }
 
-    // Demo Modal Handler (preserved Supabase Edge Function)
-    function openDemo() { document.getElementById('demoModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    // Live Demo Modal Handler
+    var currentDemoSource = 'Website';
+    function openDemo(source) {
+      currentDemoSource = source || 'Website';
+      document.getElementById('demoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (typeof gtag === 'function') gtag('event', 'cta_click', { cta_location: currentDemoSource, cta_destination: 'live_demo_modal' });
+    }
     function closeDemo() {
       document.getElementById('demoModal').classList.remove('open');
       document.body.style.overflow = '';
@@ -1629,34 +1643,26 @@
       if (!n || !e) { alert('Please enter your name and email.'); return; }
       var btn = document.getElementById('demo-submit-btn');
       btn.textContent = 'Sending...'; btn.disabled = true;
-      fetch('https://rgzxokahnkejpfndkkwt.supabase.co/functions/v1/notify-new-signup', {
+      fetch('https://formsubmit.co/ajax/hello@fieldranking.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          type: 'demo_request',
+          _subject: 'FieldRank Live Demo Request (' + currentDemoSource + ')',
+          source: currentDemoSource,
           name: n,
           email: e,
+          phone: document.getElementById('d-phone').value,
           industry: document.getElementById('d-industry').value,
-          size: document.getElementById('d-size').value,
-          phone: document.getElementById('d-phone').value
+          team_size: document.getElementById('d-size').value
         })
       }).catch(function(){}).finally(function(){
         document.getElementById('demo-form-fields').style.display = 'none';
         document.getElementById('demo-success').style.display = 'block';
-        document.getElementById('demo-success-msg').textContent = 'We will reach out to ' + e + ' within 1 business day.';
+        document.getElementById('demo-success-msg').textContent = 'We will reach out to ' + e + ' within 1 business day to lock in your live walkthrough.';
         btn.textContent = 'Request My Demo →'; btn.disabled = false;
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_type: 'demo_request' });
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_type: 'demo_request', source: currentDemoSource });
       });
     }
-
-    // Track signup CTA clicks
-    document.addEventListener('click', function(e){
-      var signupLink = e.target.closest('a[href*="app.fieldranking.com/signup"]');
-      if (signupLink && typeof gtag === 'function') {
-        var url = new URL(signupLink.href, window.location.href);
-        gtag('event', 'cta_click', { cta_location: url.searchParams.get('ref') || 'home_unknown', cta_destination: 'signup' });
-      }
-    });
   </script>
 </body>
 </html>

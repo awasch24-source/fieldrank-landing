@@ -795,8 +795,8 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="#features" class="nav-signin">How It Works</a>
-          <button type="button" onclick="openDemo('Header Nav')" class="btn-primary">Book Live Demo</button>
+          <button type="button" onclick="openDemo('Header Nav')" class="nav-signin" style="background:none;border:none;cursor:pointer">Live Demo</button>
+          <button type="button" onclick="openTrial('Header Nav')" class="btn-primary">Start Free Trial</button>
           <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
           </button>
@@ -814,8 +814,8 @@
         <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
       </div>
       <div class="mobile-drawer-actions">
-        <a href="#pricing" onclick="toggleMobileMenu()" class="btn-ghost" style="padding:10px 14px;font-size:0.85rem">See Pricing</a>
-        <button type="button" onclick="toggleMobileMenu(); openDemo('Mobile Menu')" class="btn-primary" style="padding:10px 14px;font-size:0.85rem">Book Live Demo</button>
+        <button type="button" onclick="toggleMobileMenu(); openDemo('Mobile Menu')" class="btn-ghost" style="padding:10px 14px;font-size:0.85rem">Book Live Demo</button>
+        <button type="button" onclick="toggleMobileMenu(); openTrial('Mobile Menu')" class="btn-primary" style="padding:10px 14px;font-size:0.85rem">Start Free Trial</button>
       </div>
     </div>
   </header>
@@ -839,21 +839,21 @@
             Run your crew, your quotes, and your invoices in one place — and finally see who's actually performing. Every job that runs through FieldRank feeds a live scoreboard built from verified work, not gut feel.
           </p>
           <div class="hero-ctas">
-            <button type="button" onclick="openDemo('Hero')" class="btn-primary btn-primary-lg">Book a Live Demo &rarr;</button>
-            <a href="#features" class="btn-ghost">See How It Works</a>
+            <button type="button" onclick="openTrial('Hero')" class="btn-primary btn-primary-lg">Start Free Trial &rarr;</button>
+            <button type="button" onclick="openDemo('Hero')" class="btn-ghost">Book a Live Demo</button>
           </div>
           <div class="hero-trust">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              Live 20-minute walkthrough
+              14-day free trial, no card
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Live 20-min demo available
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
               From $29/mo flat
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              Every feature on every plan
             </span>
           </div>
         </div>
@@ -1181,7 +1181,7 @@
         <div>
           <span class="sec-eyebrow">Transparent Flat-Tier Pricing</span>
           <h2 class="sec-title">Every feature. Every plan.</h2>
-          <p class="sec-sub">Live 1-on-1 demo included. Owners and managers never count toward your worker limit.</p>
+          <p class="sec-sub">14-day free trial (no credit card) or book a live 1-on-1 demo. Owners and managers never count toward your worker limit.</p>
         </div>
 
         <div class="calc-box">
@@ -1208,7 +1208,10 @@
             <p style="font-size:0.8rem;color:var(--green);margin-top:8px">As low as $5.80 per worker</p>
             <p style="font-size:0.88rem;color:var(--text-2);margin-top:12px">Built for owner-operators and tight 1-truck crews replacing spreadsheets and text threads.</p>
           </div>
-          <button type="button" onclick="openDemo('Starter ($29/mo)')" class="btn-ghost" style="margin-top:24px;width:100%">Book Live Demo</button>
+          <div style="margin-top:24px">
+            <button type="button" onclick="openTrial('Starter ($29/mo)')" class="btn-ghost" style="width:100%">Start Free Trial</button>
+            <button type="button" onclick="openDemo('Starter ($29/mo)')" style="display:block;width:100%;margin-top:10px;background:none;border:none;color:var(--text-3);font-size:0.78rem;cursor:pointer;text-decoration:underline">or Book a Live Demo</button>
+          </div>
         </div>
 
         <div class="plan-card recommended" id="planTeam">
@@ -1222,7 +1225,10 @@
             <p style="font-size:0.8rem;color:var(--green);margin-top:8px">As low as $5.27 per worker</p>
             <p style="font-size:0.88rem;color:var(--text-2);margin-top:12px">For growing multi-truck crews who need live accountability, upsell tracking, and callback risk flags.</p>
           </div>
-          <button type="button" onclick="openDemo('Team ($79/mo)')" class="btn-primary" style="margin-top:24px;width:100%;padding:13px">Book Live Demo &rarr;</button>
+          <div style="margin-top:24px">
+            <button type="button" onclick="openTrial('Team ($79/mo)')" class="btn-primary" style="width:100%;padding:13px">Start Free Trial &rarr;</button>
+            <button type="button" onclick="openDemo('Team ($79/mo)')" style="display:block;width:100%;margin-top:10px;background:none;border:none;color:var(--text-2);font-size:0.78rem;cursor:pointer;text-decoration:underline">or Book a Live Demo</button>
+          </div>
         </div>
 
         <div class="plan-card" id="planPro">
@@ -1235,7 +1241,10 @@
             <p style="font-size:0.8rem;color:var(--green);margin-top:8px">No per-seat surprises as you scale</p>
             <p style="font-size:0.88rem;color:var(--text-2);margin-top:12px">For established multi-crew operations running full dispatch, payroll exports, and scoped manager roles.</p>
           </div>
-          <button type="button" onclick="openDemo('Pro ($149/mo)')" class="btn-ghost" style="margin-top:24px;width:100%">Book Live Demo</button>
+          <div style="margin-top:24px">
+            <button type="button" onclick="openTrial('Pro ($149/mo)')" class="btn-ghost" style="width:100%">Start Free Trial</button>
+            <button type="button" onclick="openDemo('Pro ($149/mo)')" style="display:block;width:100%;margin-top:10px;background:none;border:none;color:var(--text-3);font-size:0.78rem;cursor:pointer;text-decoration:underline">or Book a Live Demo</button>
+          </div>
         </div>
       </div>
 
@@ -1365,9 +1374,12 @@
       <div class="final-cta" style="margin-top:72px">
         <div>
           <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:0.98;text-transform:uppercase;color:#fff">Run the business. See who's performing.</h2>
-          <p style="margin-top:8px;color:rgba(255,255,255,0.88);font-size:0.98rem">Book a live 20-minute walkthrough and see FieldRank running with real crew data.</p>
+          <p style="margin-top:8px;color:rgba(255,255,255,0.88);font-size:0.98rem">Start your 14-day free trial (no card required) or book a live 20-minute walkthrough.</p>
         </div>
-        <button type="button" onclick="openDemo('Final CTA')" class="btn-white">Book Your Live Demo &rarr;</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button type="button" onclick="openTrial('Final CTA')" class="btn-white">Start Free Trial &rarr;</button>
+          <button type="button" onclick="openDemo('Final CTA')" style="padding:14px 22px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.55);background:rgba(0,0,0,0.12);color:#fff;font-family:var(--font-display);font-weight:800;font-size:0.98rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer">Book Live Demo</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1394,7 +1406,7 @@
           <ul>
             <li><a href="/blog/">Resources &amp; Blog</a></li>
             <li><a href="/ambassador.html">Ambassador Program</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" onclick="openTrial('Footer'); return false;">Start Free Trial</a></li>
             <li><a href="#" onclick="openDemo('Footer'); return false;">Book Live Demo</a></li>
           </ul>
         </div>
@@ -1414,16 +1426,21 @@
     </div>
   </footer>
 
-  <!-- ══ DEMO MODAL ═════════════════════════════════════════════════════════ -->
+  <!-- ══ DUAL-MODE TRIAL / LIVE DEMO MODAL ══════════════════════════════════ -->
   <div class="modal-backdrop" id="demoModal">
     <div class="modal-box">
       <button type="button" class="modal-close" onclick="closeDemo()" aria-label="Close modal">&times;</button>
       <div id="demo-form-fields">
-        <span class="sec-eyebrow" style="margin-bottom:4px">Schedule a Demo</span>
-        <h3 style="font-family:var(--font-display);font-weight:900;font-size:1.9rem;text-transform:uppercase;color:#fff;margin-bottom:6px">See FieldRank Live</h3>
-        <p style="font-size:0.86rem;color:var(--text-2);margin-bottom:18px">Request a 20-minute walkthrough or a pre-loaded sample account login.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(7,9,13,0.75);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:18px;margin-right:36px">
+          <button type="button" id="modeTrialBtn" onclick="setModalMode('trial')" style="padding:8px 10px;border-radius:7px;border:none;font-size:0.78rem;font-weight:700;cursor:pointer;background:var(--orange);color:#fff">14-Day Free Trial</button>
+          <button type="button" id="modeDemoBtn" onclick="setModalMode('demo')" style="padding:8px 10px;border-radius:7px;border:none;font-size:0.78rem;font-weight:700;cursor:pointer;background:transparent;color:var(--text-2)">Book Live Demo</button>
+        </div>
+        <span class="sec-eyebrow" id="modal-eyebrow" style="margin-bottom:4px">14-Day Free Trial &middot; No Card Required</span>
+        <h3 id="modal-title" style="font-family:var(--font-display);font-weight:900;font-size:1.9rem;text-transform:uppercase;color:#fff;margin-bottom:6px">Start Your Free Trial</h3>
+        <p id="modal-sub" style="font-size:0.86rem;color:var(--text-2);margin-bottom:18px">Every feature unlocked for 14 days. We'll provision your crew workspace and email your login.</p>
+        <div class="field" id="d-biz-wrap"><label for="d-biz">Business Name *</label><input type="text" id="d-biz" placeholder="e.g., Gulf Coast Exterior Services" /></div>
         <div class="field"><label for="d-name">Full Name *</label><input type="text" id="d-name" placeholder="John Smith" /></div>
-        <div class="field"><label for="d-email">Email *</label><input type="email" id="d-email" placeholder="john@yourcompany.com" /></div>
+        <div class="field"><label for="d-email">Work Email *</label><input type="email" id="d-email" placeholder="john@yourcompany.com" /></div>
         <div class="field"><label for="d-phone">Phone</label><input type="tel" id="d-phone" placeholder="(555) 000-0000" /></div>
         <div class="field">
           <label for="d-industry">Primary Trade</label>
@@ -1449,10 +1466,10 @@
             <option value="26+">26+</option>
           </select>
         </div>
-        <button type="button" id="demo-submit-btn" onclick="submitDemo()" class="btn-primary" style="width:100%;padding:13px">Request My Demo &rarr;</button>
+        <button type="button" id="demo-submit-btn" onclick="submitDemo()" class="btn-primary" style="width:100%;padding:13px">Start My Free Trial &rarr;</button>
       </div>
       <div id="demo-success" style="display:none;text-align:center;padding:28px 10px">
-        <div style="font-family:var(--font-display);font-weight:900;font-size:1.6rem;text-transform:uppercase;color:var(--green)">Demo Requested</div>
+        <div id="demo-success-title" style="font-family:var(--font-display);font-weight:900;font-size:1.6rem;text-transform:uppercase;color:var(--green)">Request Received</div>
         <p id="demo-success-msg" style="margin-top:8px;font-size:0.9rem;color:var(--text-2)">We will reach out within 1 business day.</p>
       </div>
     </div>
@@ -1620,14 +1637,44 @@
       document.getElementById('contactSuccess').style.display = 'block';
     }
 
-    // Live Demo Modal Handler
+    // Dual-Mode Free Trial / Live Demo Modal Handler
+    var currentModalMode = 'trial';
     var currentDemoSource = 'Website';
+
+    function setModalMode(mode) {
+      currentModalMode = mode === 'demo' ? 'demo' : 'trial';
+      var isTrial = currentModalMode === 'trial';
+      var tBtn = document.getElementById('modeTrialBtn');
+      var dBtn = document.getElementById('modeDemoBtn');
+      tBtn.style.background = isTrial ? 'var(--orange)' : 'transparent';
+      tBtn.style.color = isTrial ? '#fff' : 'var(--text-2)';
+      dBtn.style.background = isTrial ? 'transparent' : 'var(--orange)';
+      dBtn.style.color = isTrial ? 'var(--text-2)' : '#fff';
+      document.getElementById('modal-eyebrow').textContent = isTrial ? '14-Day Free Trial · No Card Required' : 'Live 20-Minute Walkthrough';
+      document.getElementById('modal-title').textContent = isTrial ? 'Start Your Free Trial' : 'Book a Live Demo';
+      document.getElementById('modal-sub').textContent = isTrial
+        ? 'Every feature unlocked for 14 days. We’ll provision your crew workspace and email your login.'
+        : 'See FieldRank running live with real crew data, quotes, dispatch, and FieldProven credentials.';
+      document.getElementById('d-biz-wrap').style.display = isTrial ? 'flex' : 'none';
+      document.getElementById('demo-submit-btn').textContent = isTrial ? 'Start My Free Trial →' : 'Book My Live Demo →';
+    }
+
+    function openTrial(source) {
+      currentDemoSource = source || 'Website';
+      setModalMode('trial');
+      document.getElementById('demoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (typeof gtag === 'function') gtag('event', 'cta_click', { cta_location: currentDemoSource, cta_destination: 'free_trial_modal' });
+    }
+
     function openDemo(source) {
       currentDemoSource = source || 'Website';
+      setModalMode('demo');
       document.getElementById('demoModal').classList.add('open');
       document.body.style.overflow = 'hidden';
       if (typeof gtag === 'function') gtag('event', 'cta_click', { cta_location: currentDemoSource, cta_destination: 'live_demo_modal' });
     }
+
     function closeDemo() {
       document.getElementById('demoModal').classList.remove('open');
       document.body.style.overflow = '';
@@ -1637,9 +1684,13 @@
       }, 300);
     }
     document.getElementById('demoModal').addEventListener('click', function(e){ if (e.target === this) closeDemo(); });
+
     function submitDemo() {
+      var isTrial = currentModalMode === 'trial';
+      var biz = document.getElementById('d-biz').value.trim();
       var n = document.getElementById('d-name').value.trim();
       var e = document.getElementById('d-email').value.trim();
+      if (isTrial && !biz) { alert('Please enter your business name.'); return; }
       if (!n || !e) { alert('Please enter your name and email.'); return; }
       var btn = document.getElementById('demo-submit-btn');
       btn.textContent = 'Sending...'; btn.disabled = true;
@@ -1647,8 +1698,10 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'FieldRank Live Demo Request (' + currentDemoSource + ')',
+          _subject: (isTrial ? 'FieldRank 14-Day Free Trial Signup' : 'FieldRank Live Demo Request') + ' (' + currentDemoSource + ')',
+          request_type: isTrial ? '14-Day Free Trial' : 'Live Demo',
           source: currentDemoSource,
+          business_name: biz || '(not provided)',
           name: n,
           email: e,
           phone: document.getElementById('d-phone').value,
@@ -1658,9 +1711,13 @@
       }).catch(function(){}).finally(function(){
         document.getElementById('demo-form-fields').style.display = 'none';
         document.getElementById('demo-success').style.display = 'block';
-        document.getElementById('demo-success-msg').textContent = 'We will reach out to ' + e + ' within 1 business day to lock in your live walkthrough.';
-        btn.textContent = 'Request My Demo →'; btn.disabled = false;
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_type: 'demo_request', source: currentDemoSource });
+        document.getElementById('demo-success-title').textContent = isTrial ? 'Free Trial Requested!' : 'Live Demo Requested!';
+        document.getElementById('demo-success-msg').textContent = isTrial
+          ? 'We’re setting up your 14-day free trial workspace and will email your login to ' + e + ' shortly.'
+          : 'We will reach out to ' + e + ' within 1 business day to lock in your live walkthrough.';
+        btn.textContent = isTrial ? 'Start My Free Trial →' : 'Book My Live Demo →';
+        btn.disabled = false;
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_type: isTrial ? 'free_trial_request' : 'demo_request', source: currentDemoSource });
       });
     }
   </script>
